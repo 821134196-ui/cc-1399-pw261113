@@ -1,0 +1,143 @@
+<svg class="viz" xmlns="http://www.w3.org/2000/svg" width="1180" height="900" viewBox="0 0 1180 900" role="img"><rect class="viz-bg" width="1180" height="900"/>
+<style>
+  svg.viz { color-scheme: light;
+    --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --surface: #fcfcfb;
+    --ok: #0ca30c; --bad: #d03b3b; --hatch: rgba(11,11,11,0.35);
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  /* 浅色分类填充（基准规则；必须位于深色 media 块之前，同特异性下后者生效） */
+  .bar-a { fill: #2a78d6; } .bar-b { fill: #eb6834; }
+  .bar-c { fill: #1baf7a; } .bar-d { fill: #898781; }
+  .chip-a { fill: #2a78d6; } .chip-b { fill: #eb6834; }
+  .chip-c { fill: #1baf7a; } .chip-d { fill: #898781; }
+  .t-title { fill: var(--ink); font-size: 21px; font-weight: 700; }
+  .t-sub { fill: var(--ink-2); font-size: 12.5px; }
+  .t-panel { fill: var(--ink); font-size: 14.5px; font-weight: 650; }
+  .t-tick { fill: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  .t-value { fill: var(--ink); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .t-code { fill: var(--ink); font-size: 12.5px; font-weight: 700; }
+  .t-name { fill: var(--ink-2); font-size: 11.5px; }
+  .t-legend { fill: var(--ink-2); font-size: 12px; }
+  .t-footer { fill: var(--muted); font-size: 11px; }
+  .t-row { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+  .t-rowval { fill: var(--ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .viz-bg { fill: var(--surface); }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1.2; }
+  .ok-mark { fill: var(--ok); font-size: 12px; font-weight: 700; }
+  .bad-mark { fill: var(--bad); font-size: 12px; font-weight: 700; }
+  #hatch-line { stroke: var(--hatch); stroke-width: 2; }
+  .hit { fill: transparent; }
+  .bar { stroke: none; }
+  /* 柱体/文字本身不参与命中，确保悬停事件落到更大的 .hit 透明区（带原生悬停提示） */
+  .viz path, .viz text { pointer-events: none; }
+  @media (prefers-color-scheme: dark) {
+    svg.viz { color-scheme: dark;
+      --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --axis: #383835; --surface: #1a1a19;
+      --ok: #0ca30c; --bad: #e66767; --hatch: rgba(255,255,255,0.4);
+    }
+    .bar-a { fill: #3987e5; } .bar-b { fill: #d95926; }
+    .bar-c { fill: #199e70; } .bar-d { fill: #6f6d66; }
+    .chip-a { fill: #3987e5; } .chip-b { fill: #d95926; }
+    .chip-c { fill: #199e70; } .chip-d { fill: #6f6d66; }
+  }
+</style>
+<defs><pattern id="hatch-pattern" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><line id="hatch-line" x1="0" y1="0" x2="0" y2="7"/></pattern></defs><text x="40" y="34" class="t-title">恢复开销对比：整分区迁移 vs 按热组重建</text><text x="40" y="58" class="t-sub">scale=full · 总事件 310k 条 · 受害分区 P0 含 4 组（热组 3）· cut=170775 · 检查点 offset=170774</text><rect x="40" y="73" width="12" height="12" rx="3" class="chip-a"/><text x="58" y="83" class="t-legend">A 整分区迁移（快照+增量）</text><rect x="272.79999999999995" y="73" width="12" height="12" rx="3" class="chip-b"/><text x="290.79999999999995" y="83" class="t-legend">B 按热组重建（日志重放）</text><rect x="493.4" y="73" width="12" height="12" rx="3" class="chip-c"/><text x="511.4" y="83" class="t-legend">C 混合（热组重放+冷组快照）</text><rect x="738.4" y="73" width="12" height="12" rx="3" class="chip-d"/><text x="756.4" y="83" class="t-legend">D 快照后全量重放（负对照）</text><text x="42.0" y="124" class="t-panel">恢复墙钟时间（秒，越低越好）</text><line x1="102.0" y1="366.0" x2="548.0" y2="366.0" class="grid"/><text x="92.0" y="369.5" text-anchor="end" class="t-tick">0.00s</text><line x1="102.0" y1="312.0" x2="548.0" y2="312.0" class="grid"/><text x="92.0" y="315.5" text-anchor="end" class="t-tick">0.72s</text><line x1="102.0" y1="258.0" x2="548.0" y2="258.0" class="grid"/><text x="92.0" y="261.5" text-anchor="end" class="t-tick">1.43s</text><line x1="102.0" y1="204.0" x2="548.0" y2="204.0" class="grid"/><text x="92.0" y="207.5" text-anchor="end" class="t-tick">2.15s</text><line x1="102.0" y1="150.0" x2="548.0" y2="150.0" class="grid"/><text x="92.0" y="153.5" text-anchor="end" class="t-tick">2.86s</text><line x1="102.0" y1="366" x2="548.0" y2="366" class="axis"/><rect class="hit" x="102.0" y="150" width="111.5" height="286"><title>A 整分区迁移
+恢复墙钟时间: 0.84s
+apply 事件: 139,725
+状态字节: 30.0 KB
+日志扫描: 8.18 MB
+墙钟: 0.836s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 126.53 366.00 L 126.53 306.86 Q 126.53 302.86 130.53 302.86 L 184.97 302.86 Q 188.97 302.86 188.97 306.86 L 188.97 366.00 Z" class="bar bar-a"/><text x="157.8" y="294.9" text-anchor="middle" class="t-value">0.84s</text><text x="157.8" y="386" text-anchor="middle" class="t-code">A<tspan class="ok-mark"> ✓</tspan></text><text x="157.8" y="402" text-anchor="middle" class="t-name">整分区迁移</text><rect class="hit" x="213.5" y="150" width="111.5" height="286"><title>B 按热组重建
+恢复墙钟时间: 1.69s
+apply 事件: 274,000
+状态字节: 0 B
+日志扫描: 16.69 MB
+墙钟: 1.694s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 238.03 366.00 L 238.03 242.11 Q 238.03 238.11 242.03 238.11 L 296.47 238.11 Q 300.47 238.11 300.47 242.11 L 300.47 366.00 Z" class="bar bar-b"/><text x="269.2" y="230.1" text-anchor="middle" class="t-value">1.69s</text><text x="269.2" y="386" text-anchor="middle" class="t-code">B<tspan class="ok-mark"> ✓</tspan></text><text x="269.2" y="402" text-anchor="middle" class="t-name">按热组重建</text><rect class="hit" x="325.0" y="150" width="111.5" height="286"><title>C 混合策略
+恢复墙钟时间: 2.42s
+apply 事件: 250,000
+状态字节: 7.0 KB
+日志扫描: 24.88 MB
+墙钟: 2.425s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 349.53 366.00 L 349.53 186.95 Q 349.53 182.95 353.53 182.95 L 407.97 182.95 Q 411.97 182.95 411.97 186.95 L 411.97 366.00 Z" class="bar bar-c"/><text x="380.8" y="174.9" text-anchor="middle" class="t-value">2.42s</text><text x="380.8" y="386" text-anchor="middle" class="t-code">C<tspan class="ok-mark"> ✓</tspan></text><text x="380.8" y="402" text-anchor="middle" class="t-name">混合策略</text><rect class="hit" x="436.5" y="150" width="111.5" height="286"><title>D 错误双算
+恢复墙钟时间: 1.79s
+apply 事件: 274,000
+状态字节: 30.0 KB
+日志扫描: 16.69 MB
+墙钟: 1.786s
+正确性: 不一致 ✗ (11 处)</title></rect><path d="M 461.03 366.00 L 461.03 235.15 Q 461.03 231.15 465.03 231.15 L 519.47 231.15 Q 523.47 231.15 523.47 235.15 L 523.47 366.00 Z" class="bar bar-d"/><path d="M 461.03 366.00 L 461.03 235.15 Q 461.03 231.15 465.03 231.15 L 519.47 231.15 Q 523.47 231.15 523.47 235.15 L 523.47 366.00 Z" fill="url(#hatch-pattern)" opacity="0.9"/><text x="492.2" y="223.1" text-anchor="middle" class="t-value">1.79s</text><text x="492.2" y="386" text-anchor="middle" class="t-code">D<tspan class="bad-mark"> ✗</tspan></text><text x="492.2" y="402" text-anchor="middle" class="t-name">错误双算</text><text x="616.0" y="124" class="t-panel">实际 apply 的事件数（条，聚合计算量）</text><line x1="676.0" y1="366.0" x2="1122.0" y2="366.0" class="grid"/><text x="666.0" y="369.5" text-anchor="end" class="t-tick">0</text><line x1="676.0" y1="312.0" x2="1122.0" y2="312.0" class="grid"/><text x="666.0" y="315.5" text-anchor="end" class="t-tick">81k</text><line x1="676.0" y1="258.0" x2="1122.0" y2="258.0" class="grid"/><text x="666.0" y="261.5" text-anchor="end" class="t-tick">162k</text><line x1="676.0" y1="204.0" x2="1122.0" y2="204.0" class="grid"/><text x="666.0" y="207.5" text-anchor="end" class="t-tick">242k</text><line x1="676.0" y1="150.0" x2="1122.0" y2="150.0" class="grid"/><text x="666.0" y="153.5" text-anchor="end" class="t-tick">323k</text><line x1="676.0" y1="366" x2="1122.0" y2="366" class="axis"/><rect class="hit" x="676.0" y="150" width="111.5" height="286"><title>A 整分区迁移
+实际 apply 的事件数: 140k
+apply 事件: 139,725
+状态字节: 30.0 KB
+日志扫描: 8.18 MB
+墙钟: 0.836s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 700.53 366.00 L 700.53 276.65 Q 700.53 272.65 704.53 272.65 L 758.97 272.65 Q 762.97 272.65 762.97 276.65 L 762.97 366.00 Z" class="bar bar-a"/><text x="731.8" y="264.7" text-anchor="middle" class="t-value">140k</text><text x="731.8" y="386" text-anchor="middle" class="t-code">A<tspan class="ok-mark"> ✓</tspan></text><text x="731.8" y="402" text-anchor="middle" class="t-name">整分区迁移</text><rect class="hit" x="787.5" y="150" width="111.5" height="286"><title>B 按热组重建
+实际 apply 的事件数: 274k
+apply 事件: 274,000
+状态字节: 0 B
+日志扫描: 16.69 MB
+墙钟: 1.694s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 812.03 366.00 L 812.03 186.95 Q 812.03 182.95 816.03 182.95 L 870.47 182.95 Q 874.47 182.95 874.47 186.95 L 874.47 366.00 Z" class="bar bar-b"/><text x="843.2" y="174.9" text-anchor="middle" class="t-value">274k</text><text x="843.2" y="386" text-anchor="middle" class="t-code">B<tspan class="ok-mark"> ✓</tspan></text><text x="843.2" y="402" text-anchor="middle" class="t-name">按热组重建</text><rect class="hit" x="899.0" y="150" width="111.5" height="286"><title>C 混合策略
+实际 apply 的事件数: 250k
+apply 事件: 250,000
+状态字节: 7.0 KB
+日志扫描: 24.88 MB
+墙钟: 2.425s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 923.53 366.00 L 923.53 202.98 Q 923.53 198.98 927.53 198.98 L 981.97 198.98 Q 985.97 198.98 985.97 202.98 L 985.97 366.00 Z" class="bar bar-c"/><text x="954.8" y="191.0" text-anchor="middle" class="t-value">250k</text><text x="954.8" y="386" text-anchor="middle" class="t-code">C<tspan class="ok-mark"> ✓</tspan></text><text x="954.8" y="402" text-anchor="middle" class="t-name">混合策略</text><rect class="hit" x="1010.5" y="150" width="111.5" height="286"><title>D 错误双算
+实际 apply 的事件数: 274k
+apply 事件: 274,000
+状态字节: 30.0 KB
+日志扫描: 16.69 MB
+墙钟: 1.786s
+正确性: 不一致 ✗ (11 处)</title></rect><path d="M 1035.03 366.00 L 1035.03 186.95 Q 1035.03 182.95 1039.03 182.95 L 1093.47 182.95 Q 1097.47 182.95 1097.47 186.95 L 1097.47 366.00 Z" class="bar bar-d"/><path d="M 1035.03 366.00 L 1035.03 186.95 Q 1035.03 182.95 1039.03 182.95 L 1093.47 182.95 Q 1097.47 182.95 1097.47 186.95 L 1097.47 366.00 Z" fill="url(#hatch-pattern)" opacity="0.9"/><text x="1066.2" y="174.9" text-anchor="middle" class="t-value">274k</text><text x="1066.2" y="386" text-anchor="middle" class="t-code">D<tspan class="bad-mark"> ✗</tspan></text><text x="1066.2" y="402" text-anchor="middle" class="t-name">错误双算</text><text x="42.0" y="506" class="t-panel">加载的聚合状态载荷（字节，状态迁移量）</text><line x1="102.0" y1="748.0" x2="548.0" y2="748.0" class="grid"/><text x="92.0" y="751.5" text-anchor="end" class="t-tick">0 B</text><line x1="102.0" y1="694.0" x2="548.0" y2="694.0" class="grid"/><text x="92.0" y="697.5" text-anchor="end" class="t-tick">8.9 KB</text><line x1="102.0" y1="640.0" x2="548.0" y2="640.0" class="grid"/><text x="92.0" y="643.5" text-anchor="end" class="t-tick">17.7 KB</text><line x1="102.0" y1="586.0" x2="548.0" y2="586.0" class="grid"/><text x="92.0" y="589.5" text-anchor="end" class="t-tick">26.6 KB</text><line x1="102.0" y1="532.0" x2="548.0" y2="532.0" class="grid"/><text x="92.0" y="535.5" text-anchor="end" class="t-tick">35.4 KB</text><line x1="102.0" y1="748" x2="548.0" y2="748" class="axis"/><rect class="hit" x="102.0" y="532" width="111.5" height="286"><title>A 整分区迁移
+加载的聚合状态载荷: 30.0 KB
+apply 事件: 139,725
+状态字节: 30.0 KB
+日志扫描: 8.18 MB
+墙钟: 0.836s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 126.53 748.00 L 126.53 568.95 Q 126.53 564.95 130.53 564.95 L 184.97 564.95 Q 188.97 564.95 188.97 568.95 L 188.97 748.00 Z" class="bar bar-a"/><text x="157.8" y="556.9" text-anchor="middle" class="t-value">30.0 KB</text><text x="157.8" y="768" text-anchor="middle" class="t-code">A<tspan class="ok-mark"> ✓</tspan></text><text x="157.8" y="784" text-anchor="middle" class="t-name">整分区迁移</text><rect class="hit" x="213.5" y="532" width="111.5" height="286"><title>B 按热组重建
+加载的聚合状态载荷: 0 B
+apply 事件: 274,000
+状态字节: 0 B
+日志扫描: 16.69 MB
+墙钟: 1.694s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><text x="269.2" y="742.0" text-anchor="middle" class="t-value">0 B</text><text x="269.2" y="768" text-anchor="middle" class="t-code">B<tspan class="ok-mark"> ✓</tspan></text><text x="269.2" y="784" text-anchor="middle" class="t-name">按热组重建</text><rect class="hit" x="325.0" y="532" width="111.5" height="286"><title>C 混合策略
+加载的聚合状态载荷: 7.0 KB
+apply 事件: 250,000
+状态字节: 7.0 KB
+日志扫描: 24.88 MB
+墙钟: 2.425s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 349.53 748.00 L 349.53 709.20 Q 349.53 705.20 353.53 705.20 L 407.97 705.20 Q 411.97 705.20 411.97 709.20 L 411.97 748.00 Z" class="bar bar-c"/><text x="380.8" y="697.2" text-anchor="middle" class="t-value">7.0 KB</text><text x="380.8" y="768" text-anchor="middle" class="t-code">C<tspan class="ok-mark"> ✓</tspan></text><text x="380.8" y="784" text-anchor="middle" class="t-name">混合策略</text><rect class="hit" x="436.5" y="532" width="111.5" height="286"><title>D 错误双算
+加载的聚合状态载荷: 30.0 KB
+apply 事件: 274,000
+状态字节: 30.0 KB
+日志扫描: 16.69 MB
+墙钟: 1.786s
+正确性: 不一致 ✗ (11 处)</title></rect><path d="M 461.03 748.00 L 461.03 568.95 Q 461.03 564.95 465.03 564.95 L 519.47 564.95 Q 523.47 564.95 523.47 568.95 L 523.47 748.00 Z" class="bar bar-d"/><path d="M 461.03 748.00 L 461.03 568.95 Q 461.03 564.95 465.03 564.95 L 519.47 564.95 Q 523.47 564.95 523.47 568.95 L 523.47 748.00 Z" fill="url(#hatch-pattern)" opacity="0.9"/><text x="492.2" y="556.9" text-anchor="middle" class="t-value">30.0 KB</text><text x="492.2" y="768" text-anchor="middle" class="t-code">D<tspan class="bad-mark"> ✗</tspan></text><text x="492.2" y="784" text-anchor="middle" class="t-name">错误双算</text><text x="616.0" y="506" class="t-panel">扫描读取的日志字节（IO 量）</text><line x1="676.0" y1="748.0" x2="1122.0" y2="748.0" class="grid"/><text x="666.0" y="751.5" text-anchor="end" class="t-tick">0 B</text><line x1="676.0" y1="694.0" x2="1122.0" y2="694.0" class="grid"/><text x="666.0" y="697.5" text-anchor="end" class="t-tick">7.34 MB</text><line x1="676.0" y1="640.0" x2="1122.0" y2="640.0" class="grid"/><text x="666.0" y="643.5" text-anchor="end" class="t-tick">14.68 MB</text><line x1="676.0" y1="586.0" x2="1122.0" y2="586.0" class="grid"/><text x="666.0" y="589.5" text-anchor="end" class="t-tick">22.02 MB</text><line x1="676.0" y1="532.0" x2="1122.0" y2="532.0" class="grid"/><text x="666.0" y="535.5" text-anchor="end" class="t-tick">29.36 MB</text><line x1="676.0" y1="748" x2="1122.0" y2="748" class="axis"/><rect class="hit" x="676.0" y="532" width="111.5" height="286"><title>A 整分区迁移
+扫描读取的日志字节: 8.18 MB
+apply 事件: 139,725
+状态字节: 30.0 KB
+日志扫描: 8.18 MB
+墙钟: 0.836s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 700.53 748.00 L 700.53 691.78 Q 700.53 687.78 704.53 687.78 L 758.97 687.78 Q 762.97 687.78 762.97 691.78 L 762.97 748.00 Z" class="bar bar-a"/><text x="731.8" y="679.8" text-anchor="middle" class="t-value">8.18 MB</text><text x="731.8" y="768" text-anchor="middle" class="t-code">A<tspan class="ok-mark"> ✓</tspan></text><text x="731.8" y="784" text-anchor="middle" class="t-name">整分区迁移</text><rect class="hit" x="787.5" y="532" width="111.5" height="286"><title>B 按热组重建
+扫描读取的日志字节: 16.69 MB
+apply 事件: 274,000
+状态字节: 0 B
+日志扫描: 16.69 MB
+墙钟: 1.694s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 812.03 748.00 L 812.03 629.17 Q 812.03 625.17 816.03 625.17 L 870.47 625.17 Q 874.47 625.17 874.47 629.17 L 874.47 748.00 Z" class="bar bar-b"/><text x="843.2" y="617.2" text-anchor="middle" class="t-value">16.69 MB</text><text x="843.2" y="768" text-anchor="middle" class="t-code">B<tspan class="ok-mark"> ✓</tspan></text><text x="843.2" y="784" text-anchor="middle" class="t-name">按热组重建</text><rect class="hit" x="899.0" y="532" width="111.5" height="286"><title>C 混合策略
+扫描读取的日志字节: 24.88 MB
+apply 事件: 250,000
+状态字节: 7.0 KB
+日志扫描: 24.88 MB
+墙钟: 2.425s
+正确性: P0 恢复组与 oracle 逐组一致 ✓</title></rect><path d="M 923.53 748.00 L 923.53 568.95 Q 923.53 564.95 927.53 564.95 L 981.97 564.95 Q 985.97 564.95 985.97 568.95 L 985.97 748.00 Z" class="bar bar-c"/><text x="954.8" y="556.9" text-anchor="middle" class="t-value">24.88 MB</text><text x="954.8" y="768" text-anchor="middle" class="t-code">C<tspan class="ok-mark"> ✓</tspan></text><text x="954.8" y="784" text-anchor="middle" class="t-name">混合策略</text><rect class="hit" x="1010.5" y="532" width="111.5" height="286"><title>D 错误双算
+扫描读取的日志字节: 16.69 MB
+apply 事件: 274,000
+状态字节: 30.0 KB
+日志扫描: 16.69 MB
+墙钟: 1.786s
+正确性: 不一致 ✗ (11 处)</title></rect><path d="M 1035.03 748.00 L 1035.03 629.17 Q 1035.03 625.17 1039.03 625.17 L 1093.47 625.17 Q 1097.47 625.17 1097.47 629.17 L 1097.47 748.00 Z" class="bar bar-d"/><path d="M 1035.03 748.00 L 1035.03 629.17 Q 1035.03 625.17 1039.03 625.17 L 1093.47 625.17 Q 1097.47 625.17 1097.47 629.17 L 1097.47 748.00 Z" fill="url(#hatch-pattern)" opacity="0.9"/><text x="1066.2" y="617.2" text-anchor="middle" class="t-value">16.69 MB</text><text x="1066.2" y="768" text-anchor="middle" class="t-code">D<tspan class="bad-mark"> ✗</tspan></text><text x="1066.2" y="784" text-anchor="middle" class="t-name">错误双算</text><text x="40" y="867" class="t-footer"><tspan x="40" dy="0">A/B/C 在受害分区 P0 的 4 个组（含全部 3 个热组）上与独立 oracle 逐组精确一致（sum + distinct + 完整引用表）；D 为「加载快照后全量重放」的错误示范，重复 apply 导致结果错误（✗）。悬停柱体可见明细；精确</tspan><tspan x="40" dy="15">数值见 benchmark_results.json / REPORT.md。</tspan></text></svg>

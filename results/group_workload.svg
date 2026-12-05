@@ -1,0 +1,95 @@
+<svg class="viz" xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" role="img"><rect class="viz-bg" width="980" height="640"/>
+<style>
+  svg.viz { color-scheme: light;
+    --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --surface: #fcfcfb;
+    --ok: #0ca30c; --bad: #d03b3b; --hatch: rgba(11,11,11,0.35);
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  /* 浅色分类填充（基准规则；必须位于深色 media 块之前，同特异性下后者生效） */
+  .bar-a { fill: #2a78d6; } .bar-b { fill: #eb6834; }
+  .bar-c { fill: #1baf7a; } .bar-d { fill: #898781; }
+  .chip-a { fill: #2a78d6; } .chip-b { fill: #eb6834; }
+  .chip-c { fill: #1baf7a; } .chip-d { fill: #898781; }
+  .t-title { fill: var(--ink); font-size: 21px; font-weight: 700; }
+  .t-sub { fill: var(--ink-2); font-size: 12.5px; }
+  .t-panel { fill: var(--ink); font-size: 14.5px; font-weight: 650; }
+  .t-tick { fill: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  .t-value { fill: var(--ink); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .t-code { fill: var(--ink); font-size: 12.5px; font-weight: 700; }
+  .t-name { fill: var(--ink-2); font-size: 11.5px; }
+  .t-legend { fill: var(--ink-2); font-size: 12px; }
+  .t-footer { fill: var(--muted); font-size: 11px; }
+  .t-row { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+  .t-rowval { fill: var(--ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .viz-bg { fill: var(--surface); }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1.2; }
+  .ok-mark { fill: var(--ok); font-size: 12px; font-weight: 700; }
+  .bad-mark { fill: var(--bad); font-size: 12px; font-weight: 700; }
+  #hatch-line { stroke: var(--hatch); stroke-width: 2; }
+  .hit { fill: transparent; }
+  .bar { stroke: none; }
+  /* 柱体/文字本身不参与命中，确保悬停事件落到更大的 .hit 透明区（带原生悬停提示） */
+  .viz path, .viz text { pointer-events: none; }
+  @media (prefers-color-scheme: dark) {
+    svg.viz { color-scheme: dark;
+      --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --axis: #383835; --surface: #1a1a19;
+      --ok: #0ca30c; --bad: #e66767; --hatch: rgba(255,255,255,0.4);
+    }
+    .bar-a { fill: #3987e5; } .bar-b { fill: #d95926; }
+    .bar-c { fill: #199e70; } .bar-d { fill: #6f6d66; }
+    .chip-a { fill: #3987e5; } .chip-b { fill: #d95926; }
+    .chip-c { fill: #199e70; } .chip-d { fill: #6f6d66; }
+  }
+</style>
+<text x="40" y="34" class="t-title">规模不同的 12 个分组：事件量与成员键池</text><text x="40" y="58" class="t-sub">12 个分组按事件量降序；颜色表示热度档位，条末为「事件数 / 成员键池上限」（seed=20261205，scale=full；真实 DISTINCT 基数见 REPORT.md 逐组表）</text><rect x="40" y="69" width="12" height="12" rx="3" class="chip-a"/><text x="58" y="79" class="t-legend">热组（3）</text><rect x="158" y="69" width="12" height="12" rx="3" class="chip-b"/><text x="176" y="79" class="t-legend">中等组（3）</text><rect x="288" y="69" width="12" height="12" rx="3" class="chip-c"/><text x="306" y="79" class="t-legend">冷组（6）</text><line x1="118.0" y1="92" x2="118.0" y2="594" class="grid"/><text x="118.0" y="612" text-anchor="middle" class="t-tick">0</text><line x1="281.0" y1="92" x2="281.0" y2="594" class="grid"/><text x="281.0" y="612" text-anchor="middle" class="t-tick">33k</text><line x1="444.0" y1="92" x2="444.0" y2="594" class="grid"/><text x="444.0" y="612" text-anchor="middle" class="t-tick">66k</text><line x1="607.0" y1="92" x2="607.0" y2="594" class="grid"/><text x="607.0" y="612" text-anchor="middle" class="t-tick">99k</text><line x1="770.0" y1="92" x2="770.0" y2="594" class="grid"/><text x="770.0" y="612" text-anchor="middle" class="t-tick">132k</text><line x1="118" y1="92" x2="118" y2="594" class="axis"/><rect class="hit" x="118" y="97.9" width="852" height="30.1"><title>g0（hot）
+事件总数: 120,000
+撤销占比见 spec
+成员采样池(键空间上限): 30,000
+所属分区: 0</title></rect><path d="M 118.00 101.92 L 706.73 101.92 Q 710.73 101.92 710.73 105.92 L 710.73 119.92 Q 710.73 123.92 706.73 123.92 L 118.00 123.92 Z" class="bar bar-a"/><text x="106" y="117.4" text-anchor="end" class="t-row">g0</text><text x="720.7" y="117.4" class="t-rowval">120,000 事件 · 键池 30,000</text><rect class="hit" x="118" y="139.7" width="852" height="30.1"><title>g1（hot）
+事件总数: 80,000
+撤销占比见 spec
+成员采样池(键空间上限): 18,000
+所属分区: 0</title></rect><path d="M 118.00 143.75 L 509.15 143.75 Q 513.15 143.75 513.15 147.75 L 513.15 161.75 Q 513.15 165.75 509.15 165.75 L 118.00 165.75 Z" class="bar bar-a"/><text x="106" y="159.2" text-anchor="end" class="t-row">g1</text><text x="523.2" y="159.2" class="t-rowval">80,000 事件 · 键池 18,000</text><rect class="hit" x="118" y="181.5" width="852" height="30.1"><title>g2（hot）
+事件总数: 50,000
+撤销占比见 spec
+成员采样池(键空间上限): 10,000
+所属分区: 0</title></rect><path d="M 118.00 185.58 L 360.97 185.58 Q 364.97 185.58 364.97 189.58 L 364.97 203.58 Q 364.97 207.58 360.97 207.58 L 118.00 207.58 Z" class="bar bar-a"/><text x="106" y="201.1" text-anchor="end" class="t-row">g2</text><text x="375.0" y="201.1" class="t-rowval">50,000 事件 · 键池 10,000</text><rect class="hit" x="118" y="223.4" width="852" height="30.1"><title>g3（medium）
+事件总数: 24,000
+撤销占比见 spec
+成员采样池(键空间上限): 2,500
+所属分区: 0</title></rect><path d="M 118.00 227.42 L 232.55 227.42 Q 236.55 227.42 236.55 231.42 L 236.55 245.42 Q 236.55 249.42 232.55 249.42 L 118.00 249.42 Z" class="bar bar-b"/><text x="106" y="242.9" text-anchor="end" class="t-row">g3</text><text x="246.5" y="242.9" class="t-rowval">24,000 事件 · 键池 2,500</text><rect class="hit" x="118" y="265.2" width="852" height="30.1"><title>g4（medium）
+事件总数: 16,000
+撤销占比见 spec
+成员采样池(键空间上限): 1,500
+所属分区: 1</title></rect><path d="M 118.00 269.25 L 193.03 269.25 Q 197.03 269.25 197.03 273.25 L 197.03 287.25 Q 197.03 291.25 193.03 291.25 L 118.00 291.25 Z" class="bar bar-b"/><text x="106" y="284.8" text-anchor="end" class="t-row">g4</text><text x="207.0" y="284.8" class="t-rowval">16,000 事件 · 键池 1,500</text><rect class="hit" x="118" y="307.0" width="852" height="30.1"><title>g5（medium）
+事件总数: 10,000
+撤销占比见 spec
+成员采样池(键空间上限): 800
+所属分区: 1</title></rect><path d="M 118.00 311.08 L 163.39 311.08 Q 167.39 311.08 167.39 315.08 L 167.39 329.08 Q 167.39 333.08 163.39 333.08 L 118.00 333.08 Z" class="bar bar-b"/><text x="106" y="326.6" text-anchor="end" class="t-row">g5</text><text x="177.4" y="326.6" class="t-rowval">10,000 事件 · 键池 800</text><rect class="hit" x="118" y="348.9" width="852" height="30.1"><title>g6（cold）
+事件总数: 4,000
+撤销占比见 spec
+成员采样池(键空间上限): 300
+所属分区: 2</title></rect><path d="M 118.00 352.92 L 133.76 352.92 Q 137.76 352.92 137.76 356.92 L 137.76 370.92 Q 137.76 374.92 133.76 374.92 L 118.00 374.92 Z" class="bar bar-c"/><text x="106" y="368.4" text-anchor="end" class="t-row">g6</text><text x="147.8" y="368.4" class="t-rowval">4,000 事件 · 键池 300</text><rect class="hit" x="118" y="390.7" width="852" height="30.1"><title>g7（cold）
+事件总数: 2,500
+撤销占比见 spec
+成员采样池(键空间上限): 180
+所属分区: 2</title></rect><path d="M 118.00 394.75 L 126.35 394.75 Q 130.35 394.75 130.35 398.75 L 130.35 412.75 Q 130.35 416.75 126.35 416.75 L 118.00 416.75 Z" class="bar bar-c"/><text x="106" y="410.2" text-anchor="end" class="t-row">g7</text><text x="140.3" y="410.2" class="t-rowval">2,500 事件 · 键池 180</text><rect class="hit" x="118" y="432.5" width="852" height="30.1"><title>g8（cold）
+事件总数: 1,500
+撤销占比见 spec
+成员采样池(键空间上限): 100
+所属分区: 2</title></rect><path d="M 118.00 436.58 L 121.41 436.58 Q 125.41 436.58 125.41 440.58 L 125.41 454.58 Q 125.41 458.58 121.41 458.58 L 118.00 458.58 Z" class="bar bar-c"/><text x="106" y="452.1" text-anchor="end" class="t-row">g8</text><text x="135.4" y="452.1" class="t-rowval">1,500 事件 · 键池 100</text><rect class="hit" x="118" y="474.4" width="852" height="30.1"><title>g9（cold）
+事件总数: 1,200
+撤销占比见 spec
+成员采样池(键空间上限): 80
+所属分区: 3</title></rect><path d="M 118.00 478.42 L 119.93 478.42 Q 123.93 478.42 123.93 482.42 L 123.93 496.42 Q 123.93 500.42 119.93 500.42 L 118.00 500.42 Z" class="bar bar-c"/><text x="106" y="493.9" text-anchor="end" class="t-row">g9</text><text x="133.9" y="493.9" class="t-rowval">1,200 事件 · 键池 80</text><rect class="hit" x="118" y="516.2" width="852" height="30.1"><title>g10（cold）
+事件总数: 800
+撤销占比见 spec
+成员采样池(键空间上限): 50
+所属分区: 3</title></rect><path d="M 118.00 520.25 L 118.00 520.25 Q 121.95 520.25 121.95 524.20 L 121.95 538.30 Q 121.95 542.25 118.00 542.25 L 118.00 542.25 Z" class="bar bar-c"/><text x="106" y="535.8" text-anchor="end" class="t-row">g10</text><text x="132.0" y="535.8" class="t-rowval">800 事件 · 键池 50</text><rect class="hit" x="118" y="558.0" width="852" height="30.1"><title>g11（cold）
+事件总数: 500
+撤销占比见 spec
+成员采样池(键空间上限): 30
+所属分区: 3</title></rect><path d="M 118.00 562.08 L 118.00 562.08 Q 120.47 562.08 120.47 564.55 L 120.47 581.61 Q 120.47 584.08 118.00 584.08 L 118.00 584.08 Z" class="bar bar-c"/><text x="106" y="577.6" text-anchor="end" class="t-row">g11</text><text x="130.5" y="577.6" class="t-rowval">500 事件 · 键池 30</text><text x="40" y="624" class="t-footer">事件流为新增+撤销混合（每组约 22% 撤销，撤销与新增行 1:1 配对且因果有序）；柱长=事件量，颜色=热度档位，悬停条体可见明细。</text></svg>

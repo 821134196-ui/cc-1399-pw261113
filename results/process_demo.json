@@ -1,0 +1,131 @@
+{
+  "ok": true,
+  "run_dir": "/workspace/results/process-demo",
+  "head_seq": 31050,
+  "setup": {
+    "ok": true,
+    "phase": "setup",
+    "worker_pid": 610,
+    "run_dir": "/workspace/results/process-demo",
+    "head_seq": 31050,
+    "cut_seq": 17077,
+    "victim_partition": 0,
+    "checkpoint_offset": 17076,
+    "checkpoint_path": "/workspace/results/process-demo/ckpt/p0-000000017076.json",
+    "events_ingested": 17077,
+    "per_partition_applied": {
+      "0": 13427,
+      "1": 2600,
+      "2": 800,
+      "3": 250
+    }
+  },
+  "runs": [
+    {
+      "strategy": "partition_migrate",
+      "label": "A 整分区迁移",
+      "cli_pid": 611,
+      "cli_self_correct": true,
+      "driver_cross_check_ok": true,
+      "cross_mismatches": [],
+      "wall_seconds": 0.1332661658525467,
+      "events_replayed": 13973,
+      "state_bytes_loaded": 6571,
+      "log_bytes_read": 773592,
+      "apply_calls": 13973,
+      "counts": {
+        "g0": {
+          "sum": 170040,
+          "distinct": 287,
+          "last_seq": 31049
+        },
+        "g1": {
+          "sum": 114634,
+          "distinct": 267,
+          "last_seq": 27049
+        },
+        "g2": {
+          "sum": 71264,
+          "distinct": 220,
+          "last_seq": 21049
+        },
+        "g3": {
+          "sum": 34049,
+          "distinct": 118,
+          "last_seq": 13247
+        }
+      }
+    },
+    {
+      "strategy": "hot_group_rebuild",
+      "label": "B 按热组重建",
+      "cli_pid": 612,
+      "cli_self_correct": true,
+      "driver_cross_check_ok": true,
+      "cross_mismatches": [],
+      "wall_seconds": 0.24389317794702947,
+      "events_replayed": 27400,
+      "state_bytes_loaded": 0,
+      "log_bytes_read": 1687954,
+      "apply_calls": 27400,
+      "counts": {
+        "g0": {
+          "sum": 170040,
+          "distinct": 287,
+          "last_seq": 31049
+        },
+        "g1": {
+          "sum": 114634,
+          "distinct": 267,
+          "last_seq": 27049
+        },
+        "g2": {
+          "sum": 71264,
+          "distinct": 220,
+          "last_seq": 21049
+        },
+        "g3": {
+          "sum": 34049,
+          "distinct": 118,
+          "last_seq": 13247
+        }
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "label": "C 混合策略",
+      "cli_pid": 613,
+      "cli_self_correct": true,
+      "driver_cross_check_ok": true,
+      "cross_mismatches": [],
+      "wall_seconds": 0.3774958308786154,
+      "events_replayed": 25000,
+      "state_bytes_loaded": 1133,
+      "log_bytes_read": 2461546,
+      "apply_calls": 25000,
+      "counts": {
+        "g0": {
+          "sum": 170040,
+          "distinct": 287,
+          "last_seq": 31049
+        },
+        "g1": {
+          "sum": 114634,
+          "distinct": 267,
+          "last_seq": 27049
+        },
+        "g2": {
+          "sum": 71264,
+          "distinct": 220,
+          "last_seq": 21049
+        },
+        "g3": {
+          "sum": 34049,
+          "distinct": 118,
+          "last_seq": 13247
+        }
+      }
+    }
+  ],
+  "driver_wall_seconds": 2.626
+}

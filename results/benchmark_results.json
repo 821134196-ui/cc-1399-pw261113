@@ -1,0 +1,951 @@
+{
+  "generated_at": "2026-12-05 19:05:51",
+  "environment": {
+    "python": "3.11.2",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "machine": "x86_64",
+    "implementation": "pure-stdlib"
+  },
+  "scale": "full",
+  "seed": 20261205,
+  "run_dir": "/workspace/results/artifacts/full",
+  "cut_frac": 0.55,
+  "num_partitions": 4,
+  "segment_events": 20000,
+  "total_events": 310500,
+  "victim_partition": 0,
+  "pid_groups": [
+    "g0",
+    "g1",
+    "g2",
+    "g3"
+  ],
+  "hot_groups": [
+    "g0",
+    "g1",
+    "g2"
+  ],
+  "benchmark_wall_seconds": 14.565,
+  "workload": {
+    "seed": 20261205,
+    "scale": "full",
+    "num_partitions": 4,
+    "segment_events": 20000,
+    "groups": [
+      {
+        "key": "g0",
+        "tier": "hot",
+        "events": 120000,
+        "members": 30000,
+        "partition": 0,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.7
+      },
+      {
+        "key": "g1",
+        "tier": "hot",
+        "events": 80000,
+        "members": 18000,
+        "partition": 0,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.6
+      },
+      {
+        "key": "g2",
+        "tier": "hot",
+        "events": 50000,
+        "members": 10000,
+        "partition": 0,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.5
+      },
+      {
+        "key": "g3",
+        "tier": "medium",
+        "events": 24000,
+        "members": 2500,
+        "partition": 0,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.4
+      },
+      {
+        "key": "g4",
+        "tier": "medium",
+        "events": 16000,
+        "members": 1500,
+        "partition": 1,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.3
+      },
+      {
+        "key": "g5",
+        "tier": "medium",
+        "events": 10000,
+        "members": 800,
+        "partition": 1,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.2
+      },
+      {
+        "key": "g6",
+        "tier": "cold",
+        "events": 4000,
+        "members": 300,
+        "partition": 2,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.2
+      },
+      {
+        "key": "g7",
+        "tier": "cold",
+        "events": 2500,
+        "members": 180,
+        "partition": 2,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.1
+      },
+      {
+        "key": "g8",
+        "tier": "cold",
+        "events": 1500,
+        "members": 100,
+        "partition": 2,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.1
+      },
+      {
+        "key": "g9",
+        "tier": "cold",
+        "events": 1200,
+        "members": 80,
+        "partition": 3,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.1
+      },
+      {
+        "key": "g10",
+        "tier": "cold",
+        "events": 800,
+        "members": 50,
+        "partition": 3,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.0
+      },
+      {
+        "key": "g11",
+        "tier": "cold",
+        "events": 500,
+        "members": 30,
+        "partition": 3,
+        "retract_frac": 0.22,
+        "value_max": 50,
+        "zipf_alpha": 1.0
+      }
+    ],
+    "assignment": {
+      "g0": 0,
+      "g1": 0,
+      "g2": 0,
+      "g3": 0,
+      "g4": 1,
+      "g5": 1,
+      "g6": 2,
+      "g7": 2,
+      "g8": 2,
+      "g9": 3,
+      "g10": 3,
+      "g11": 3
+    },
+    "stats": {
+      "g0": {
+        "tier": "hot",
+        "partition": 0,
+        "planned_events": 120000,
+        "events": 120000,
+        "adds": 93600,
+        "retracts": 26400,
+        "retract_frac_actual": 0.22,
+        "member_pool": 30000,
+        "zipf_alpha": 1.7,
+        "value_max": 50
+      },
+      "g1": {
+        "tier": "hot",
+        "partition": 0,
+        "planned_events": 80000,
+        "events": 80000,
+        "adds": 62400,
+        "retracts": 17600,
+        "retract_frac_actual": 0.22,
+        "member_pool": 18000,
+        "zipf_alpha": 1.6,
+        "value_max": 50
+      },
+      "g2": {
+        "tier": "hot",
+        "partition": 0,
+        "planned_events": 50000,
+        "events": 50000,
+        "adds": 39000,
+        "retracts": 11000,
+        "retract_frac_actual": 0.22,
+        "member_pool": 10000,
+        "zipf_alpha": 1.5,
+        "value_max": 50
+      },
+      "g3": {
+        "tier": "medium",
+        "partition": 0,
+        "planned_events": 24000,
+        "events": 24000,
+        "adds": 18720,
+        "retracts": 5280,
+        "retract_frac_actual": 0.22,
+        "member_pool": 2500,
+        "zipf_alpha": 1.4,
+        "value_max": 50
+      },
+      "g4": {
+        "tier": "medium",
+        "partition": 1,
+        "planned_events": 16000,
+        "events": 16000,
+        "adds": 12480,
+        "retracts": 3520,
+        "retract_frac_actual": 0.22,
+        "member_pool": 1500,
+        "zipf_alpha": 1.3,
+        "value_max": 50
+      },
+      "g5": {
+        "tier": "medium",
+        "partition": 1,
+        "planned_events": 10000,
+        "events": 10000,
+        "adds": 7800,
+        "retracts": 2200,
+        "retract_frac_actual": 0.22,
+        "member_pool": 800,
+        "zipf_alpha": 1.2,
+        "value_max": 50
+      },
+      "g6": {
+        "tier": "cold",
+        "partition": 2,
+        "planned_events": 4000,
+        "events": 4000,
+        "adds": 3120,
+        "retracts": 880,
+        "retract_frac_actual": 0.22,
+        "member_pool": 300,
+        "zipf_alpha": 1.2,
+        "value_max": 50
+      },
+      "g7": {
+        "tier": "cold",
+        "partition": 2,
+        "planned_events": 2500,
+        "events": 2500,
+        "adds": 1950,
+        "retracts": 550,
+        "retract_frac_actual": 0.22,
+        "member_pool": 180,
+        "zipf_alpha": 1.1,
+        "value_max": 50
+      },
+      "g8": {
+        "tier": "cold",
+        "partition": 2,
+        "planned_events": 1500,
+        "events": 1500,
+        "adds": 1170,
+        "retracts": 330,
+        "retract_frac_actual": 0.22,
+        "member_pool": 100,
+        "zipf_alpha": 1.1,
+        "value_max": 50
+      },
+      "g9": {
+        "tier": "cold",
+        "partition": 3,
+        "planned_events": 1200,
+        "events": 1200,
+        "adds": 936,
+        "retracts": 264,
+        "retract_frac_actual": 0.22,
+        "member_pool": 80,
+        "zipf_alpha": 1.1,
+        "value_max": 50
+      },
+      "g10": {
+        "tier": "cold",
+        "partition": 3,
+        "planned_events": 800,
+        "events": 800,
+        "adds": 624,
+        "retracts": 176,
+        "retract_frac_actual": 0.22,
+        "member_pool": 50,
+        "zipf_alpha": 1.0,
+        "value_max": 50
+      },
+      "g11": {
+        "tier": "cold",
+        "partition": 3,
+        "planned_events": 500,
+        "events": 500,
+        "adds": 390,
+        "retracts": 110,
+        "retract_frac_actual": 0.22,
+        "member_pool": 30,
+        "zipf_alpha": 1.0,
+        "value_max": 50
+      }
+    },
+    "total_events": 310500,
+    "victim_partition": 0,
+    "hot_groups": [
+      "g0",
+      "g1",
+      "g2"
+    ]
+  },
+  "migration_probe": {
+    "scenario": "partition 0 live migration w0 -> replica-0 at cut=170775",
+    "cut_seq": 170775,
+    "checkpoint_offset": 170774,
+    "checkpoint_path": "/workspace/results/artifacts/full/ckpt/p0-000000170774.json",
+    "setup_events_ingested": 170775,
+    "tail_events_ingested": 139725,
+    "pid_groups": [
+      "g0",
+      "g1",
+      "g2",
+      "g3"
+    ],
+    "pid_events_before_cut": 134275,
+    "pid_events_after_cut": 139725,
+    "pid_total_events_spec": 274000,
+    "old_worker_applied_pid_events": 134275,
+    "new_worker_applied_pid_events": 139725,
+    "new_worker_history_reapplied": 0,
+    "apply_once_accounting_ok": true,
+    "checkpoint_matches_oracle_at_cp": true,
+    "checkpoint_mismatches": [],
+    "cluster_final_correct": true,
+    "cluster_mismatches": [],
+    "journal_records": [
+      {
+        "kind": "partition",
+        "scope": "0",
+        "partition": 0,
+        "src": "w0",
+        "dst": "replica-0",
+        "cut_offset": 170774,
+        "groups": [
+          "g0",
+          "g1",
+          "g2",
+          "g3"
+        ],
+        "reason": "benchmark-live-partition-migration",
+        "at": 1796468742.481191
+      }
+    ]
+  },
+  "strategy_rows": [
+    {
+      "strategy": "partition_migrate",
+      "correct": true,
+      "mismatch_count": 0,
+      "wall_seconds": 0.8362,
+      "state_bytes_loaded": 30740,
+      "checkpoint_file_bytes": 30740,
+      "log_bytes_read": 8581789,
+      "records_scanned": 150500,
+      "records_matched": 139725,
+      "events_replayed": 139725,
+      "apply_calls": 139725,
+      "ref_entries_loaded": 3258,
+      "segments_opened": 8,
+      "extra": {
+        "delta_range": [
+          170775,
+          310500
+        ]
+      }
+    },
+    {
+      "strategy": "hot_group_rebuild",
+      "correct": true,
+      "mismatch_count": 0,
+      "wall_seconds": 1.6938,
+      "state_bytes_loaded": 0,
+      "checkpoint_file_bytes": 0,
+      "log_bytes_read": 17504007,
+      "records_scanned": 310500,
+      "records_matched": 274000,
+      "events_replayed": 274000,
+      "apply_calls": 274000,
+      "ref_entries_loaded": 3817,
+      "segments_opened": 16,
+      "extra": {
+        "hot_events_replayed": 250000,
+        "cold_events_replayed": 24000,
+        "rebuild_order": "hot-first-ranking (single ordered scan, per-group state)"
+      }
+    },
+    {
+      "strategy": "hybrid_hot_replay_cold_snapshot",
+      "correct": true,
+      "mismatch_count": 0,
+      "wall_seconds": 2.4245,
+      "state_bytes_loaded": 7187,
+      "checkpoint_file_bytes": 30740,
+      "log_bytes_read": 26085796,
+      "records_scanned": 461000,
+      "records_matched": 250000,
+      "events_replayed": 250000,
+      "apply_calls": 250000,
+      "ref_entries_loaded": 764,
+      "segments_opened": 24,
+      "extra": {
+        "hot_events_replayed": 250000,
+        "cold_groups": [
+          "g3"
+        ],
+        "cold_snapshot_bytes": 7187,
+        "cold_delta_events": 0
+      }
+    },
+    {
+      "strategy": "naive_restore_then_full_replay",
+      "correct": false,
+      "mismatch_count": 11,
+      "wall_seconds": 1.7861,
+      "state_bytes_loaded": 30740,
+      "checkpoint_file_bytes": 30740,
+      "log_bytes_read": 17504007,
+      "records_scanned": 310500,
+      "records_matched": 274000,
+      "events_replayed": 274000,
+      "apply_calls": 274000,
+      "ref_entries_loaded": 3258,
+      "segments_opened": 16,
+      "extra": {
+        "duplicate_prefix_applies": 134275,
+        "forbidden_double_compute": true
+      }
+    }
+  ],
+  "outcomes": [
+    {
+      "strategy": "partition_migrate",
+      "description": "迁移整个分区：加载完整分区检查点 + 仅重放 checkpoint 之后的增量",
+      "target_seq": 310500,
+      "checkpoint_offset": 170774,
+      "checkpoint_path": "/workspace/results/artifacts/full/ckpt/p0-000000170774.json",
+      "state_bytes_loaded": 30740,
+      "checkpoint_file_bytes": 30740,
+      "group_states_loaded": 4,
+      "ref_entries_loaded": 3258,
+      "log_bytes_read": 8581789,
+      "records_scanned": 150500,
+      "records_matched": 139725,
+      "events_replayed": 139725,
+      "apply_calls": 139725,
+      "segments_opened": 8,
+      "wall_seconds": 0.8362228751648217,
+      "hot_groups": [
+        "g0",
+        "g1",
+        "g2"
+      ],
+      "per_group_events": {
+        "g2": 13242,
+        "g1": 43242,
+        "g0": 83241
+      },
+      "per_group_final": {
+        "g0": {
+          "sum": 1720111,
+          "distinct": 912,
+          "last_seq": 310499
+        },
+        "g1": {
+          "sum": 1143126,
+          "distinct": 1032,
+          "last_seq": 270498
+        },
+        "g2": {
+          "sum": 711719,
+          "distinct": 1109,
+          "last_seq": 210499
+        },
+        "g3": {
+          "sum": 344031,
+          "distinct": 764,
+          "last_seq": 132497
+        }
+      },
+      "correct": true,
+      "mismatches": [],
+      "extra": {
+        "delta_range": [
+          170775,
+          310500
+        ]
+      }
+    },
+    {
+      "strategy": "hot_group_rebuild",
+      "description": "按热组重建：不迁移状态，仅靠已确认输入按组重放（热组成本单列）",
+      "target_seq": 310500,
+      "checkpoint_offset": null,
+      "checkpoint_path": null,
+      "state_bytes_loaded": 0,
+      "checkpoint_file_bytes": 0,
+      "group_states_loaded": 0,
+      "ref_entries_loaded": 3817,
+      "log_bytes_read": 17504007,
+      "records_scanned": 310500,
+      "records_matched": 274000,
+      "events_replayed": 274000,
+      "apply_calls": 274000,
+      "segments_opened": 16,
+      "wall_seconds": 1.6938482969999313,
+      "hot_groups": [
+        "g0",
+        "g1",
+        "g2"
+      ],
+      "per_group_events": {
+        "g0": 120000,
+        "g1": 80000,
+        "g3": 24000,
+        "g2": 50000
+      },
+      "per_group_final": {
+        "g0": {
+          "sum": 1720111,
+          "distinct": 912,
+          "last_seq": 310499
+        },
+        "g1": {
+          "sum": 1143126,
+          "distinct": 1032,
+          "last_seq": 270498
+        },
+        "g2": {
+          "sum": 711719,
+          "distinct": 1109,
+          "last_seq": 210499
+        },
+        "g3": {
+          "sum": 344031,
+          "distinct": 764,
+          "last_seq": 132497
+        }
+      },
+      "correct": true,
+      "mismatches": [],
+      "extra": {
+        "hot_events_replayed": 250000,
+        "cold_events_replayed": 24000,
+        "rebuild_order": "hot-first-ranking (single ordered scan, per-group state)"
+      }
+    },
+    {
+      "strategy": "hybrid_hot_replay_cold_snapshot",
+      "description": "混合：热组从日志全量重建，冷组加载检查点子集并重放增量",
+      "target_seq": 310500,
+      "checkpoint_offset": 170774,
+      "checkpoint_path": "/workspace/results/artifacts/full/ckpt/p0-000000170774.json",
+      "state_bytes_loaded": 7187,
+      "checkpoint_file_bytes": 30740,
+      "group_states_loaded": 1,
+      "ref_entries_loaded": 764,
+      "log_bytes_read": 26085796,
+      "records_scanned": 461000,
+      "records_matched": 250000,
+      "events_replayed": 250000,
+      "apply_calls": 250000,
+      "segments_opened": 24,
+      "wall_seconds": 2.424504299182445,
+      "hot_groups": [
+        "g0",
+        "g1",
+        "g2"
+      ],
+      "per_group_events": {
+        "g0": 120000,
+        "g1": 80000,
+        "g2": 50000
+      },
+      "per_group_final": {
+        "g0": {
+          "sum": 1720111,
+          "distinct": 912,
+          "last_seq": 310499
+        },
+        "g1": {
+          "sum": 1143126,
+          "distinct": 1032,
+          "last_seq": 270498
+        },
+        "g2": {
+          "sum": 711719,
+          "distinct": 1109,
+          "last_seq": 210499
+        },
+        "g3": {
+          "sum": 344031,
+          "distinct": 764,
+          "last_seq": 132497
+        }
+      },
+      "correct": true,
+      "mismatches": [],
+      "extra": {
+        "hot_events_replayed": 250000,
+        "cold_groups": [
+          "g3"
+        ],
+        "cold_snapshot_bytes": 7187,
+        "cold_delta_events": 0
+      }
+    },
+    {
+      "strategy": "naive_restore_then_full_replay",
+      "description": "负对照：加载快照后又从 seq=0 全量重放（旧/新聚合各算一遍）",
+      "target_seq": 310500,
+      "checkpoint_offset": 170774,
+      "checkpoint_path": "/workspace/results/artifacts/full/ckpt/p0-000000170774.json",
+      "state_bytes_loaded": 30740,
+      "checkpoint_file_bytes": 30740,
+      "group_states_loaded": 4,
+      "ref_entries_loaded": 3258,
+      "log_bytes_read": 17504007,
+      "records_scanned": 310500,
+      "records_matched": 274000,
+      "events_replayed": 274000,
+      "apply_calls": 274000,
+      "segments_opened": 16,
+      "wall_seconds": 1.7861065010074526,
+      "hot_groups": [],
+      "per_group_events": {
+        "g0": 120000,
+        "g1": 80000,
+        "g3": 24000,
+        "g2": 50000
+      },
+      "per_group_final": {
+        "g0": {
+          "sum": 2556310,
+          "distinct": 979,
+          "last_seq": 310499
+        },
+        "g1": {
+          "sum": 1916951,
+          "distinct": 1120,
+          "last_seq": 270498
+        },
+        "g2": {
+          "sum": 1371746,
+          "distinct": 1199,
+          "last_seq": 210499
+        },
+        "g3": {
+          "sum": 688062,
+          "distinct": 764,
+          "last_seq": 132497
+        }
+      },
+      "correct": false,
+      "mismatches": [
+        "group 'g0' sum mismatch: recovered=2556310 oracle=1720111",
+        "group 'g0' distinct mismatch: recovered=979 oracle=912",
+        "group 'g0' refs mismatch: only_recovered=['u1021', 'u1036', 'u1066', 'u1128', 'u11548'] only_oracle=[] count_diff=['u366', 'u113', 'u306', 'u574', 'u730']",
+        "group 'g1' sum mismatch: recovered=1916951 oracle=1143126",
+        "group 'g1' distinct mismatch: recovered=1120 oracle=1032",
+        "group 'g1' refs mismatch: only_recovered=['u1043', 'u1057', 'u1062', 'u1074', 'u10934'] only_oracle=[] count_diff=['u9498', 'u366', 'u113', 'u989', 'u306']",
+        "group 'g2' sum mismatch: recovered=1371746 oracle=711719",
+        "group 'g2' distinct mismatch: recovered=1199 oracle=1109",
+        "group 'g2' refs mismatch: only_recovered=['u1037', 'u1054', 'u1083', 'u1143', 'u1150'] only_oracle=[] count_diff=['u366', 'u577', 'u113', 'u306', 'u2120']",
+        "group 'g3' sum mismatch: recovered=688062 oracle=344031",
+        "group 'g3' refs mismatch: only_recovered=[] only_oracle=[] count_diff=['u535', 'u366', 'u577', 'u113', 'u306']"
+      ],
+      "extra": {
+        "duplicate_prefix_applies": 134275,
+        "forbidden_double_compute": true
+      }
+    }
+  ],
+  "group_table": [
+    {
+      "group": "g0",
+      "tier": "hot",
+      "partition": 0,
+      "in_recovery_scope": true,
+      "planned_events": 120000,
+      "adds": 93600,
+      "retracts": 26400,
+      "member_pool": 30000,
+      "oracle_sum": 1720111,
+      "oracle_distinct": 912,
+      "partition_migrate_sum": 1720111,
+      "partition_migrate_distinct": 912,
+      "partition_migrate_match": true,
+      "hot_group_rebuild_sum": 1720111,
+      "hot_group_rebuild_distinct": 912,
+      "hot_group_rebuild_match": true,
+      "hybrid_hot_replay_cold_snapshot_sum": 1720111,
+      "hybrid_hot_replay_cold_snapshot_distinct": 912,
+      "hybrid_hot_replay_cold_snapshot_match": true
+    },
+    {
+      "group": "g1",
+      "tier": "hot",
+      "partition": 0,
+      "in_recovery_scope": true,
+      "planned_events": 80000,
+      "adds": 62400,
+      "retracts": 17600,
+      "member_pool": 18000,
+      "oracle_sum": 1143126,
+      "oracle_distinct": 1032,
+      "partition_migrate_sum": 1143126,
+      "partition_migrate_distinct": 1032,
+      "partition_migrate_match": true,
+      "hot_group_rebuild_sum": 1143126,
+      "hot_group_rebuild_distinct": 1032,
+      "hot_group_rebuild_match": true,
+      "hybrid_hot_replay_cold_snapshot_sum": 1143126,
+      "hybrid_hot_replay_cold_snapshot_distinct": 1032,
+      "hybrid_hot_replay_cold_snapshot_match": true
+    },
+    {
+      "group": "g2",
+      "tier": "hot",
+      "partition": 0,
+      "in_recovery_scope": true,
+      "planned_events": 50000,
+      "adds": 39000,
+      "retracts": 11000,
+      "member_pool": 10000,
+      "oracle_sum": 711719,
+      "oracle_distinct": 1109,
+      "partition_migrate_sum": 711719,
+      "partition_migrate_distinct": 1109,
+      "partition_migrate_match": true,
+      "hot_group_rebuild_sum": 711719,
+      "hot_group_rebuild_distinct": 1109,
+      "hot_group_rebuild_match": true,
+      "hybrid_hot_replay_cold_snapshot_sum": 711719,
+      "hybrid_hot_replay_cold_snapshot_distinct": 1109,
+      "hybrid_hot_replay_cold_snapshot_match": true
+    },
+    {
+      "group": "g3",
+      "tier": "medium",
+      "partition": 0,
+      "in_recovery_scope": true,
+      "planned_events": 24000,
+      "adds": 18720,
+      "retracts": 5280,
+      "member_pool": 2500,
+      "oracle_sum": 344031,
+      "oracle_distinct": 764,
+      "partition_migrate_sum": 344031,
+      "partition_migrate_distinct": 764,
+      "partition_migrate_match": true,
+      "hot_group_rebuild_sum": 344031,
+      "hot_group_rebuild_distinct": 764,
+      "hot_group_rebuild_match": true,
+      "hybrid_hot_replay_cold_snapshot_sum": 344031,
+      "hybrid_hot_replay_cold_snapshot_distinct": 764,
+      "hybrid_hot_replay_cold_snapshot_match": true
+    },
+    {
+      "group": "g4",
+      "tier": "medium",
+      "partition": 1,
+      "in_recovery_scope": false,
+      "planned_events": 16000,
+      "adds": 12480,
+      "retracts": 3520,
+      "member_pool": 1500,
+      "oracle_sum": 227471,
+      "oracle_distinct": 705,
+      "partition_migrate_sum": null,
+      "partition_migrate_distinct": null,
+      "partition_migrate_match": null,
+      "hot_group_rebuild_sum": null,
+      "hot_group_rebuild_distinct": null,
+      "hot_group_rebuild_match": null,
+      "hybrid_hot_replay_cold_snapshot_sum": null,
+      "hybrid_hot_replay_cold_snapshot_distinct": null,
+      "hybrid_hot_replay_cold_snapshot_match": null
+    },
+    {
+      "group": "g5",
+      "tier": "medium",
+      "partition": 1,
+      "in_recovery_scope": false,
+      "planned_events": 10000,
+      "adds": 7800,
+      "retracts": 2200,
+      "member_pool": 800,
+      "oracle_sum": 142493,
+      "oracle_distinct": 542,
+      "partition_migrate_sum": null,
+      "partition_migrate_distinct": null,
+      "partition_migrate_match": null,
+      "hot_group_rebuild_sum": null,
+      "hot_group_rebuild_distinct": null,
+      "hot_group_rebuild_match": null,
+      "hybrid_hot_replay_cold_snapshot_sum": null,
+      "hybrid_hot_replay_cold_snapshot_distinct": null,
+      "hybrid_hot_replay_cold_snapshot_match": null
+    },
+    {
+      "group": "g6",
+      "tier": "cold",
+      "partition": 2,
+      "in_recovery_scope": false,
+      "planned_events": 4000,
+      "adds": 3120,
+      "retracts": 880,
+      "member_pool": 300,
+      "oracle_sum": 57056,
+      "oracle_distinct": 230,
+      "partition_migrate_sum": null,
+      "partition_migrate_distinct": null,
+      "partition_migrate_match": null,
+      "hot_group_rebuild_sum": null,
+      "hot_group_rebuild_distinct": null,
+      "hot_group_rebuild_match": null,
+      "hybrid_hot_replay_cold_snapshot_sum": null,
+      "hybrid_hot_replay_cold_snapshot_distinct": null,
+      "hybrid_hot_replay_cold_snapshot_match": null
+    },
+    {
+      "group": "g7",
+      "tier": "cold",
+      "partition": 2,
+      "in_recovery_scope": false,
+      "planned_events": 2500,
+      "adds": 1950,
+      "retracts": 550,
+      "member_pool": 180,
+      "oracle_sum": 36137,
+      "oracle_distinct": 154,
+      "partition_migrate_sum": null,
+      "partition_migrate_distinct": null,
+      "partition_migrate_match": null,
+      "hot_group_rebuild_sum": null,
+      "hot_group_rebuild_distinct": null,
+      "hot_group_rebuild_match": null,
+      "hybrid_hot_replay_cold_snapshot_sum": null,
+      "hybrid_hot_replay_cold_snapshot_distinct": null,
+      "hybrid_hot_replay_cold_snapshot_match": null
+    },
+    {
+      "group": "g8",
+      "tier": "cold",
+      "partition": 2,
+      "in_recovery_scope": false,
+      "planned_events": 1500,
+      "adds": 1170,
+      "retracts": 330,
+      "member_pool": 100,
+      "oracle_sum": 21438,
+      "oracle_distinct": 88,
+      "partition_migrate_sum": null,
+      "partition_migrate_distinct": null,
+      "partition_migrate_match": null,
+      "hot_group_rebuild_sum": null,
+      "hot_group_rebuild_distinct": null,
+      "hot_group_rebuild_match": null,
+      "hybrid_hot_replay_cold_snapshot_sum": null,
+      "hybrid_hot_replay_cold_snapshot_distinct": null,
+      "hybrid_hot_replay_cold_snapshot_match": null
+    },
+    {
+      "group": "g9",
+      "tier": "cold",
+      "partition": 3,
+      "in_recovery_scope": false,
+      "planned_events": 1200,
+      "adds": 936,
+      "retracts": 264,
+      "member_pool": 80,
+      "oracle_sum": 17092,
+      "oracle_distinct": 71,
+      "partition_migrate_sum": null,
+      "partition_migrate_distinct": null,
+      "partition_migrate_match": null,
+      "hot_group_rebuild_sum": null,
+      "hot_group_rebuild_distinct": null,
+      "hot_group_rebuild_match": null,
+      "hybrid_hot_replay_cold_snapshot_sum": null,
+      "hybrid_hot_replay_cold_snapshot_distinct": null,
+      "hybrid_hot_replay_cold_snapshot_match": null
+    },
+    {
+      "group": "g10",
+      "tier": "cold",
+      "partition": 3,
+      "in_recovery_scope": false,
+      "planned_events": 800,
+      "adds": 624,
+      "retracts": 176,
+      "member_pool": 50,
+      "oracle_sum": 11467,
+      "oracle_distinct": 48,
+      "partition_migrate_sum": null,
+      "partition_migrate_distinct": null,
+      "partition_migrate_match": null,
+      "hot_group_rebuild_sum": null,
+      "hot_group_rebuild_distinct": null,
+      "hot_group_rebuild_match": null,
+      "hybrid_hot_replay_cold_snapshot_sum": null,
+      "hybrid_hot_replay_cold_snapshot_distinct": null,
+      "hybrid_hot_replay_cold_snapshot_match": null
+    },
+    {
+      "group": "g11",
+      "tier": "cold",
+      "partition": 3,
+      "in_recovery_scope": false,
+      "planned_events": 500,
+      "adds": 390,
+      "retracts": 110,
+      "member_pool": 30,
+      "oracle_sum": 6833,
+      "oracle_distinct": 30,
+      "partition_migrate_sum": null,
+      "partition_migrate_distinct": null,
+      "partition_migrate_match": null,
+      "hot_group_rebuild_sum": null,
+      "hot_group_rebuild_distinct": null,
+      "hot_group_rebuild_match": null,
+      "hybrid_hot_replay_cold_snapshot_sum": null,
+      "hybrid_hot_replay_cold_snapshot_distinct": null,
+      "hybrid_hot_replay_cold_snapshot_match": null
+    }
+  ],
+  "all_primary_correct": true,
+  "naive_negative_control_fails_as_expected": true
+}
